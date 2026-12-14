@@ -3,6 +3,8 @@ import { prisma } from "@/lib/prisma";
 import { requireSyncSecret } from "@/lib/auth";
 import { fetchSeasonMatches, finalScore } from "@/lib/footballDataApi";
 import { CURRENT_SEASON } from "@/lib/season";
+import { revalidateTag } from "next/cache";
+import { ACCURACY_TAG } from "@/app/api/predictions/accuracy/route";
 
 export async function POST(request: Request) {
   const denied = requireSyncSecret(request);
@@ -47,6 +49,8 @@ export async function POST(request: Request) {
       synced++;
     }
 
+    revalidateTag(ACCURACY_TAG, "max");
+    
     return NextResponse.json({ message: "Fixtures sync complete", synced, unmatched });
   } catch (error) {
     console.error(error);
