@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { fetchMatches } from "@/lib/footballApi";
 import { requireSyncSecret } from "@/lib/auth";
+import { revalidateTag } from "next/cache";
+import { ACCURACY_TAG } from "@/app/api/predictions/accuracy/route";
 
 interface ApiSquadTeam {
   id: number;
@@ -49,6 +51,7 @@ export async function POST(request: Request) {
         },
       });
     }
+    revalidateTag(ACCURACY_TAG, "max");
 
     return NextResponse.json({ message: "Sync complete" });
   } catch (error) {

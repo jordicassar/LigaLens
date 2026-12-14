@@ -117,7 +117,9 @@ curl -X POST -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/s
 
 The `live_season_data` migration links the current season's clubs to football-data, so run the migrations before `/api/sync/fixtures`. In production it runs nightly via Vercel Cron; locally, re-run it to pick up new results and rescheduled matches. The team and squad syncs refresh every current-season club and take a few minutes because of API-Sports' rate limit, so run them locally (pointing `DATABASE_URL` at production when refreshing the live site) rather than through Vercel.
 
-Predictions and accuracy are computed on the fly from match history on each request, so there's no prediction-generation step to run.
+Predictions are computed on the fly from match history on each request, so there's no prediction-generation step to run.
+
+Accuracy is cached rather than recalculated on every visit, because scoring every prediction gets slower as match history grows. The sync routes refresh the cache whenever they write new results, and it also expires after 24 hours in case a sync fails.
 
 ---
 
