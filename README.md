@@ -5,7 +5,7 @@
   </picture>
 </h1>
 
-[![CI](https://github.com/jordicassar/MatchMind/actions/workflows/ci.yml/badge.svg)](https://github.com/jordicassar/MatchMind/actions/workflows/ci.yml)
+[![CI](https://github.com/jordicassar/LigaLens/actions/workflows/ci.yml/badge.svg)](https://github.com/jordicassar/LigaLens/actions/workflows/ci.yml)
 
 La Liga match prediction app. Predicts scorelines with a tuned, leak-free statistical model (attack/defense, home advantage, team strength) and tracks how accurate those predictions actually are.
 
@@ -132,7 +132,7 @@ Every push to `main` and every pull request runs the [CI workflow](.github/workf
 
 CI never touches a real database: a dummy `DATABASE_URL` is set so `prisma generate` and `next build` can run.
 
-Deployment is handled by Vercel: pull requests get preview deployments, and merges to `main` deploy to the [live demo](https://matchmind-chi.vercel.app).
+Deployment is handled by Vercel: pull requests get preview deployments, and merges to `main` deploy to the [live demo](https://ligalens.vercel.app/).
 
 A [Vercel Cron job](apps/web/vercel.json) calls `/api/sync/fixtures` every night at 05:00 UTC, so new results and rescheduled matches are picked up automatically. Vercel sends the `CRON_SECRET` with each call, so the route stays protected.
 
