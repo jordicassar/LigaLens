@@ -6,7 +6,6 @@ import { prisma } from "@/lib/prisma";
 vi.mock("@/lib/prisma", () => ({
   prisma: {
     match: { findUnique: vi.fn(), findMany: vi.fn() },
-    prediction: { upsert: vi.fn() },
   },
 }));
 
@@ -27,7 +26,7 @@ describe("POST /api/predictions", () => {
     vi.mocked(prisma.match.findUnique).mockResolvedValue(null);
     const res = await post({ matchId: 999 });
     expect(res.status).toBe(404);
-    expect(prisma.prediction.upsert).not.toHaveBeenCalled();
+    expect(prisma.match.findMany).not.toHaveBeenCalled();
   });
 
   it("returns 400 when matchId is missing", async () => {
@@ -40,5 +39,19 @@ describe("POST /api/predictions", () => {
     const res = await post({ matchId: "abc" });
     expect(res.status).toBe(400);
     expect(prisma.match.findUnique).not.toHaveBeenCalled();
+  });
+
+  it("returns the predicted score for a valid match", async () => {
+    vi.mocked(prisma.match.findUnique).mockResolvedValue({
+      id: 1,
+      homeTeamId: 1,
+      awayTeamId: 2,
+      date: new Date("2026-12-20"),
+    } as never);
+    vi.mocked(prisma.match.findMany).mockResolvedValue([]);
+
+    const res = await post({ matchId: 1 });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ predictedHome: 1, predictedAway: 0 })
   });
 });

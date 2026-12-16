@@ -2,17 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { predictScore } from "@/lib/predictions";
 
-export async function GET() {
-  try {
-    const predictions = await prisma.prediction.findMany({
-      include: { match: { include: { homeTeam: true, awayTeam: true } } },
-    });
-    return NextResponse.json(predictions);
-  } catch {
-    return NextResponse.json({ message: "Failed to fetch predictions" }, { status: 500 });
-  }
-}
-
 export async function POST(req: NextRequest) {
   try {
     const { matchId } = await req.json();
@@ -53,13 +42,8 @@ export async function POST(req: NextRequest) {
       awayAllGames,
     });
 
-    const prediction = await prisma.prediction.upsert({
-      where: { matchId },
-      create: { predictedHome, predictedAway, matchId },
-      update: { predictedHome, predictedAway },
-    });
+    return NextResponse.json({ predictedHome, predictedAway });
 
-    return NextResponse.json(prediction, { status: 201 });
   } catch {
     return NextResponse.json({ message: "Failed to create prediction" }, { status: 500 });
   }
