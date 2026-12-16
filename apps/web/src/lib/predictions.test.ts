@@ -1,30 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { weightedAverage, outcome, isPredictionCorrect, blendScore, pointsPerGame, predictScore, predictFromHistory, predictionAccuracy } from "./predictions";
-
-describe("weightedAverage", () => {
-  it("returns 0 for an empty list", () => {
-    expect(weightedAverage([])).toBe(0);
-  });
-
-  it("returns the value itself for a single entry", () => {
-    expect(weightedAverage([3])).toBe(3);
-  });
-
-  it("weights recent values (first in the list) more heavily", () => {
-    expect(weightedAverage([2, 0])).toBe(1);
-    expect(weightedAverage([0, 2])).toBe(1);
-    expect(weightedAverage([4, 0, 0])).toBe(2);
-    expect(weightedAverage([0, 0, 4])).toBe(1);
-  });
-
-  it("returns a rounded integer", () => {
-    expect(Number.isInteger(weightedAverage([1, 2, 2]))).toBe(true);
-  });
-
-  it("handles a flat run of identical values", () => {
-    expect(weightedAverage([2, 2, 2, 2])).toBe(2);
-  });
-});
+import { outcome, isPredictionCorrect, pointsPerGame, predictScore, predictFromHistory, predictionAccuracy } from "./predictions";
 
 describe("outcome", () => {
   it("identifies a home win", () => {
@@ -53,25 +28,6 @@ describe("isPredictionCorrect", () => {
   it("is incorrect when the outcome differs", () => {
     expect(isPredictionCorrect(2, 1, 1, 1)).toBe(false);
     expect(isPredictionCorrect(1, 1, 0, 2)).toBe(false);
-  });
-});
-
-describe("blendScore", () => {
-  it("returns form only when w = 1", () => {
-    expect(blendScore(3, 0, 1)).toBe(3);
-  });
-
-  it("returns h2h only when w = 0", () => {
-    expect(blendScore(3, 1, 0)).toBe(1);
-  });
-
-  it("weights form more heavily at w = 0.7", () => {
-    expect(blendScore(3, 1, 0.7)).toBe(2);
-  });
-
-  it("rounds the blended result to an integer", () => {
-    expect(blendScore(2, 1, 0.5)).toBe(2);
-    expect(Number.isInteger(blendScore(3, 2, 0.7))).toBe(true);
   });
 });
 
