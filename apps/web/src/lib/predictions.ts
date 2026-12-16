@@ -14,8 +14,7 @@ export function isPredictionCorrect(
 ): boolean {
   return outcome(predictedHome, predictedAway) === outcome(actualHome, actualAway);
 }
-const HOME_ADVANTAGE = 0.75;
-const STRENGTH_WEIGHT = 1.0;
+export const MODEL_PARAMS = { homeAdvantage: 0.75, strengthWeight: 1.0 };
 
 type MatchRow = {
   homeTeamId: number,
@@ -50,7 +49,7 @@ export function predictScore(input: {
   awayAwayGames: MatchRow[];
   homeAllGames: MatchRow[];
   awayAllGames: MatchRow[];
-}): {
+}, params = MODEL_PARAMS): {
   predictedHome: number;
   predictedAway: number;
   homeAttack: number;
@@ -74,13 +73,13 @@ export function predictScore(input: {
   const strengthDiff = homePPG - awayPPG;
 
   return {
-    predictedHome: Math.max(0, Math.round(expHome + HOME_ADVANTAGE + STRENGTH_WEIGHT * strengthDiff)),
-    predictedAway: Math.max(0, Math.round(expAway - STRENGTH_WEIGHT * strengthDiff)),
+    predictedHome: Math.max(0, Math.round(expHome + params.homeAdvantage + params.strengthWeight * strengthDiff)),
+    predictedAway: Math.max(0, Math.round(expAway - params.strengthWeight * strengthDiff)),
     homeAttack,
     homeDefense,
     awayAttack,
     awayDefense,
-    homeAdvantage: HOME_ADVANTAGE,
+    homeAdvantage: params.homeAdvantage,
     homePPG,
     awayPPG,
   };
@@ -88,7 +87,8 @@ export function predictScore(input: {
 
 export function predictFromHistory(
   match: { homeTeamId: number, awayTeamId: number, date: Date },
-  played: { homeTeamId: number, awayTeamId: number, homeScore: number | null; awayScore: number | null; date: Date}[]
+  played: { homeTeamId: number, awayTeamId: number, homeScore: number | null; awayScore: number | null; date: Date}[],
+  params = MODEL_PARAMS
 ) {
   const prior = played.filter((g) => g.date < match.date);
   return predictScore({
@@ -98,17 +98,18 @@ export function predictFromHistory(
     awayAwayGames: prior.filter((g) => g.awayTeamId === match.awayTeamId),
     homeAllGames: prior.filter((g) => g.homeTeamId === match.homeTeamId || g.awayTeamId === match.homeTeamId),
     awayAllGames: prior.filter((g) => g.homeTeamId === match.awayTeamId || g.awayTeamId === match.awayTeamId),
-  });
+  }, params);
 }
 
 export function predictionAccuracy(
   played: { homeTeamId: number; awayTeamId: number; homeScore: number | null; awayScore: number | null; date: Date }[],
-  history: typeof played = played
+  history: typeof played = played,
+  params = MODEL_PARAMS
 ) {
   let correctPredictions = 0;
   let exactScores = 0;
   for (const m of played) {
-    const { predictedHome, predictedAway } = predictFromHistory(m, history);
+    const { predictedHome, predictedAway, } = predictFromHistory(m, history, params);
     if (isPredictionCorrect(predictedHome, predictedAway, m.homeScore ?? 0, m.awayScore ?? 0)) correctPredictions++;
     if (predictedHome === m.homeScore && predictedAway === m.awayScore) exactScores++;
   }

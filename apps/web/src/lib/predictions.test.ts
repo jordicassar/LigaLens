@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { outcome, isPredictionCorrect, pointsPerGame, predictScore, predictFromHistory, predictionAccuracy } from "./predictions";
+import { outcome, isPredictionCorrect, pointsPerGame, predictScore, predictFromHistory, predictionAccuracy, MODEL_PARAMS } from "./predictions";
 
 describe("outcome", () => {
   it("identifies a home win", () => {
@@ -134,5 +134,25 @@ describe("predictionAccuracy", () => {
     expect(predictionAccuracy([scored], [scored, earlier])).toEqual({
       totalPredictions: 1, correctPredictions: 1, accuracy: 100, exactScores: 0, exactScoreAccuracy: 0,
     });
+  });
+});
+
+describe("model parameters", () => {
+  const noHistory = {
+    homeTeamId: 1,
+    awayTeamId: 2,
+    homeHomeGames: [],
+    awayAwayGames: [],
+    homeAllGames: [],
+    awayAllGames: [],
+  };
+
+  it("uses the live parameters by default", () => {
+    expect(predictScore(noHistory)).toEqual(predictScore(noHistory, MODEL_PARAMS));
+  });
+
+  it("uses the parameters it is given", () => {
+    const result = predictScore(noHistory, { ...MODEL_PARAMS, homeAdvantage: 2 });
+    expect(result.predictedHome).toBe(2);
   });
 });
