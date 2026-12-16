@@ -17,6 +17,11 @@ export async function POST(req: NextRequest) {
   try {
     const { matchId } = await req.json();
 
+    if (!Number.isInteger(matchId)) {
+      return NextResponse.json({ message: "matchId must be an integer"  },
+        { status: 400 });
+    }
+
     const match = await prisma.match.findUnique({ where: { id: matchId } });
     if (!match) return NextResponse.json({ message: "Match not found" }, { status: 404 });
 
