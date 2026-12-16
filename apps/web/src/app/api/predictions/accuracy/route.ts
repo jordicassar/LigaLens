@@ -20,7 +20,7 @@ const getAccuracy = unstable_cache(
       backtest: { season: seasonLabel(BACKTEST_SEASON), ...predictionAccuracy(backtest, played) },
     };
   },
-  ["prediction-accuracy"],
+  ["prediction-accuracy-v2"],
   { tags: [ACCURACY_TAG], revalidate: 60 * 60 * 24 } 
 );
 
