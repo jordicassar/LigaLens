@@ -13,11 +13,8 @@ export interface Team {
 }
 
 export interface Prediction {
-  id: number;
   predictedHome: number;
   predictedAway: number;
-  createdAt: string;
-  matchId: number;
 }
 
 export interface Match {
