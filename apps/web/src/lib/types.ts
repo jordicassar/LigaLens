@@ -108,6 +108,7 @@ export interface Accuracy {
   exactScores: number;
   exactScoreAccuracy: number;
   season: string;
+  homeWinBaseline: number;
   backtest: {
     season: string;
     totalPredictions: number;
@@ -115,5 +116,6 @@ export interface Accuracy {
     accuracy: number;
     exactScores: number;
     exactScoreAccuracy: number;
+    homeWinBaseline: number;
   };
 }

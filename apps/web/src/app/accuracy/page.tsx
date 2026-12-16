@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Brain, CheckCircle2, Crosshair, Target } from "lucide-react";
+import { CheckCircle2, Crosshair, Target } from "lucide-react";
+import LogoMark from "@/components/layout/LogoMark";
 import PageWrapper from "@/components/layout/PageWrapper";
 import type { Accuracy as AccuracyData } from "@/lib/types";
 
@@ -30,7 +31,12 @@ export default function Accuracy() {
                 )}
             </p>
 
-            {accuracy && hasPredictions ? (
+            {!accuracy ? (
+                <div className="flex flex-col items-center justify-center py-24">
+                    <LogoMark className="mb-4 h-12 w-12 animate-pulse text-muted-foreground" />
+                    <p className="text-sm text-muted-foreground">Loading...</p>
+                </div>
+            ) : hasPredictions ? (
                 <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
                     <div className="flex flex-col items-center rounded-2xl border border-border bg-card p-10 lg:w-72 shrink-0">
                         <div className="relative h-36 w-36">
@@ -75,7 +81,7 @@ export default function Accuracy() {
 
                     <div className="grid flex-1 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:gap-4">
                         <StatCard
-                            icon={Brain}
+                            icon={LogoMark}
                             label="Total Predictions"
                             value={accuracy.totalPredictions}
                             description="Played matches this season, each predicted before kick-off"
@@ -92,7 +98,7 @@ export default function Accuracy() {
                             icon={Target}
                             label="Accuracy Rate"
                             value={`${pct}%`}
-                            description="Percentage of predictions that were correct"
+                            description={`Always picking the home team would get ${Math.round(accuracy.homeWinBaseline)}%`}
                             iconClass="text-primary"
                             highlight
                         />
@@ -107,7 +113,7 @@ export default function Accuracy() {
                 </div>
             ) : (
                 <div className="flex flex-col items-center justify-center rounded-2xl border border-border bg-card py-24">
-                    <Brain className="mb-4 h-12 w-12 text-muted-foreground/40" />
+                    <LogoMark className="mb-4 h-12 w-12 text-muted-foreground/40" />
                     <p className="text-base font-medium text-foreground">No results yet</p>
                     <p className="mt-1 text-sm text-muted-foreground">
                         Accuracy appears once this season&apos;s first matches have been played.

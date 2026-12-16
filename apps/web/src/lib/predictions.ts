@@ -108,10 +108,12 @@ export function predictionAccuracy(
 ) {
   let correctPredictions = 0;
   let exactScores = 0;
+  let homeWins = 0;
   for (const m of played) {
     const { predictedHome, predictedAway, } = predictFromHistory(m, history, params);
     if (isPredictionCorrect(predictedHome, predictedAway, m.homeScore ?? 0, m.awayScore ?? 0)) correctPredictions++;
     if (predictedHome === m.homeScore && predictedAway === m.awayScore) exactScores++;
+    if (outcome(m.homeScore ?? 0, m.awayScore ?? 0) === "home") homeWins++;
   }
 
   const percent = (n: number) => (played.length > 0 ? (n / played.length) * 100 : 0);
@@ -122,5 +124,6 @@ export function predictionAccuracy(
     accuracy: percent(correctPredictions),
     exactScores,
     exactScoreAccuracy: percent(exactScores),
+    homeWinBaseline: percent(homeWins),
   };
 }

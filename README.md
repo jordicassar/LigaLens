@@ -143,7 +143,7 @@ A [Vercel Cron job](apps/web/vercel.json) calls `/api/sync/fixtures` every night
 ## Security
 
 - **Admin routes are locked.** The data-sync routes (`/api/sync`, `/api/sync/*`) and model-tuning routes (`/api/predictions/tune*`) require `Authorization: Bearer $CRON_SECRET`, checked in constant time. If the secret isn't set, they stay locked.
-- **No public write routes.** Teams and matches are only written by the protected sync routes; the only public `POST` is on-demand prediction.
+- **No public write routes.** Teams and matches are only written by the protected sync routes. The only public `POST` calculates a prediction and saves nothing.
 - **Dependencies are monitored.** Dependabot opens weekly update PRs and security fixes; secret scanning with push protection blocks committed credentials.
 - **`main` is protected.** Changes land only through pull requests that pass CI.
 

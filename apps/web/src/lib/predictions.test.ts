@@ -90,7 +90,7 @@ describe("predictFromHistory", () => {
 describe("predictionAccuracy", () => {
   it("returns zeros when no matches have been played", () => {
     expect(predictionAccuracy([])).toEqual({
-      totalPredictions: 0, correctPredictions: 0, accuracy: 0, exactScores: 0, exactScoreAccuracy: 0,
+      totalPredictions: 0, correctPredictions: 0, accuracy: 0, exactScores: 0, exactScoreAccuracy: 0, homeWinBaseline: 0,
     });
   });
 
@@ -100,7 +100,7 @@ describe("predictionAccuracy", () => {
       played(3, 4, 0, 1, "2024-08-15"),
     ]);
     expect(result).toEqual({
-      totalPredictions: 2, correctPredictions: 1, accuracy: 50, exactScores: 0, exactScoreAccuracy: 0,
+      totalPredictions: 2, correctPredictions: 1, accuracy: 50, exactScores: 0, exactScoreAccuracy: 0, homeWinBaseline: 50,
     });
   });
 
@@ -110,7 +110,7 @@ describe("predictionAccuracy", () => {
       played(3, 4, 3, 0, "2024-08-15"),
     ]);
     expect(result).toEqual({
-      totalPredictions: 2, correctPredictions: 2, accuracy: 100, exactScores: 1, exactScoreAccuracy: 50,
+      totalPredictions: 2, correctPredictions: 2, accuracy: 100, exactScores: 1, exactScoreAccuracy: 50, homeWinBaseline: 100,
     });
   });
 
@@ -129,10 +129,10 @@ describe("predictionAccuracy", () => {
     const scored = played(1, 2, 0, 1, "2024-10-01");
 
     expect(predictionAccuracy([scored])).toEqual({
-      totalPredictions: 1, correctPredictions: 0, accuracy: 0, exactScores: 0, exactScoreAccuracy: 0,
+      totalPredictions: 1, correctPredictions: 0, accuracy: 0, exactScores: 0, exactScoreAccuracy: 0, homeWinBaseline: 0,
     });
     expect(predictionAccuracy([scored], [scored, earlier])).toEqual({
-      totalPredictions: 1, correctPredictions: 1, accuracy: 100, exactScores: 0, exactScoreAccuracy: 0,
+      totalPredictions: 1, correctPredictions: 1, accuracy: 100, exactScores: 0, exactScoreAccuracy: 0, homeWinBaseline: 0,
     });
   });
 });
