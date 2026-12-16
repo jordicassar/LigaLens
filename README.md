@@ -52,7 +52,7 @@ Predictions draw on every earlier match in the database, so current-season predi
 
 ### How it was tuned
 
-The model was built iteratively and measured against a **leak-free backtest**: each parameter was swept over a range and scored by outcome accuracy across the 380 matches of the 2024/25 season (`/api/predictions/tune`, `tune-v2`, `tune-v3`). An early version looked like it scored 51%, but that was inflated by **data leakage**: each match's own result was leaking into its prediction inputs. Fixing the leak revealed the honest baseline and the real gains:
+The model was built iteratively and measured against a **leak-free backtest**: each parameter was swept over a range and scored by outcome accuracy across the 380 matches of the 2024/25 season (`/api/predictions/tune-v2` and `tune-v3`; the original form + head-to-head sweep has since been removed). An early version looked like it scored 51%, but that was inflated by **data leakage**: each match's own result was leaking into its prediction inputs. Fixing the leak revealed the honest baseline and the real gains:
 
 | Stage | Honest accuracy |
 |---|:-:|

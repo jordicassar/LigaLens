@@ -1,14 +1,3 @@
-export function weightedAverage(values: number[]): number {
-  if (values.length === 0) return 0;
-  const n = values.length;
-  const total = values.reduce((sum, v, i) => sum + v * (n - i), 0);
-  return Math.round(total / ((n * (n + 1)) / 2));
-}
-
-export function blendScore(form: number, h2h: number, w: number): number {
-  return Math.round(form * w + h2h * (1 - w));
-}
-
 export type Outcome = "home" | "draw" | "away";
 
 export function outcome(homeScore: number, awayScore: number): Outcome {
