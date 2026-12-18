@@ -108,7 +108,7 @@ export default function MatchDetail({ params }: { params: Promise<{ id: string }
                   <div className="bg-border" style={{ width: `${breakdown.probabilities.draw}%` }} />
                   <div style={{ width: `${breakdown.probabilities.away}%`, backgroundColor: teamColor(match.awayTeam, "var(--chart-2)") }} />
                 </div>
-                <div className="mt-2 flex flex-wrap justify-between gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                <div className="mt-2 flex flex-col gap-1 text-xs text-muted-foreground sm:flex-row sm:justify-between sm:gap-4">
                   <span className="flex items-center gap-1.5">
                     <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: teamColor(match.homeTeam, "var(--chart-1)") }} />
                     {match.homeTeam.name} {breakdown.probabilities.home}%
@@ -124,7 +124,6 @@ export default function MatchDetail({ params }: { params: Promise<{ id: string }
                 </div>
               </div>
 
-              
               <div>
                 <p className="mb-2 text-[11px] uppercase tracking-wider text-muted-foreground">
                   Expected Goals (attack vs opponent defense)
@@ -172,7 +171,7 @@ export default function MatchDetail({ params }: { params: Promise<{ id: string }
           {breakdown && breakdown.h2hCount > 0 && (
             <div className="mt-6 rounded-2xl border border-border bg-card p-6">
               <h2 className="mb-4 text-lg font-bold text-foreground">Head-to-Head</h2>
-              
+
               <div className="mb-6 flex justify-between gap-3">
                 <div className="flex-1 rounded-lg border border-border bg-background p-3 text-center">
                   <p className="text-2xl font-bold text-chart-1">{breakdown.h2hRecord.homeWins}</p>
