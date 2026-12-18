@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { predictScore } from "@/lib/predictions";
+import { predictScore, outcomeProbabilities } from "@/lib/predictions";
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
@@ -65,6 +65,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
     return NextResponse.json({
       predictedHome: p.predictedHome,
       predictedAway: p.predictedAway,
+      probabilities: outcomeProbabilities(p),
       homeAttack: round1(p.homeAttack),
       homeDefense: round1(p.homeDefense),
       awayAttack: round1(p.awayAttack),

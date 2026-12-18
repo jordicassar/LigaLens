@@ -100,6 +100,23 @@ export default function MatchDetail({ params }: { params: Promise<{ id: string }
             <div className="mt-6 space-y-4">
               <div>
                 <p className="mb-2 text-[11px] uppercase tracking-wider text-muted-foreground">
+                  Chance of Each Result
+                </p>
+                <div className="flex h-2 overflow-hidden rounded-full">
+                  <div className="bg-chart-1" style={{ width: `${breakdown.probabilities.home}%` }} />
+                  <div className="bg-border" style={{ width: `${breakdown.probabilities.draw}%` }} />
+                  <div className="bg-chart-2" style={{ width: `${breakdown.probabilities.away}%` }} />
+                </div>
+                <div className="mt-2 flex justify-between text-xs text-muted-foreground">
+                  <span>Home {breakdown.probabilities.home}%</span>
+                  <span>Draw {breakdown.probabilities.draw}%</span>
+                  <span>Away {breakdown.probabilities.away}%</span>
+                </div>
+              </div>
+
+              
+              <div>
+                <p className="mb-2 text-[11px] uppercase tracking-wider text-muted-foreground">
                   Expected Goals (attack vs opponent defense)
                 </p>
                 <div className="flex justify-between gap-3">
@@ -137,7 +154,7 @@ export default function MatchDetail({ params }: { params: Promise<{ id: string }
               </div>
 
               <p className="text-center text-[11px] text-muted-foreground">
-                Expected goals + {breakdown.homeAdvantage} home advantage + team-strength adjustment
+                Score: expected goals + {breakdown.homeAdvantage} home advantage + team-strength adjustment.
               </p>
             </div>
           )}

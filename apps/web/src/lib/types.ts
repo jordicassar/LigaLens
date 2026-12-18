@@ -75,6 +75,7 @@ export interface H2HMatch {
 export interface Breakdown {
   predictedHome: number;
   predictedAway: number;
+  probabilities: { home: number; draw: number; away: number };
   homeAttack: number;
   homeDefense: number;
   awayAttack: number;
