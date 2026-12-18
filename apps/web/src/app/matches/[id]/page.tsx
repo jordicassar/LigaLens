@@ -8,6 +8,7 @@ import TeamSlot from "@/components/match/TeamSlot";
 import type { Match, Breakdown } from "@/lib/types";
 import NotFound from "@/app/not-found";
 import { useApi } from "@/lib/useApi";
+import { teamColor } from "@/lib/teamColors";
 
 export default function MatchDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -103,9 +104,9 @@ export default function MatchDetail({ params }: { params: Promise<{ id: string }
                   Chance of Each Result
                 </p>
                 <div className="flex h-2 overflow-hidden rounded-full">
-                  <div className="bg-chart-1" style={{ width: `${breakdown.probabilities.home}%` }} />
+                  <div style={{ width: `${breakdown.probabilities.home}%`, backgroundColor: teamColor(match.homeTeam, "var(--chart-1)") }} />
                   <div className="bg-border" style={{ width: `${breakdown.probabilities.draw}%` }} />
-                  <div className="bg-chart-2" style={{ width: `${breakdown.probabilities.away}%` }} />
+                  <div style={{ width: `${breakdown.probabilities.away}%`, backgroundColor: teamColor(match.awayTeam, "var(--chart-2)") }} />
                 </div>
                 <div className="mt-2 flex justify-between text-xs text-muted-foreground">
                   <span>Home {breakdown.probabilities.home}%</span>

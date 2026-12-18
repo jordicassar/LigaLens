@@ -34,7 +34,7 @@ La Liga match prediction app. Predicts scorelines with a tuned, leak-free statis
 - **Prediction accuracy tracker**: scores this season's predictions against real results as matches are played, alongside the 2024/25 leak-free backtest (46.8%, beating the ~45% naive baseline)
 - **League standings**: the live La Liga table for the current season, computed from match results
 - **Team profiles**: stadium info, manager, upcoming fixtures, match history, and squad by position
-- **Match detail**: score, home/draw/away chances, plus a prediction breakdown showing expected goals (attack vs defense), home advantage, and team strength (points per game)
+- **Match detail**: score, home/draw/away chances in each club's colours, plus a prediction breakdown showing expected goals (attack vs defense), home advantage, and team strength (points per game)
 - **Head-to-head history**: past meetings between any two teams with results
 - **Match filtering**: filter by team or status (upcoming / played)
 
@@ -64,15 +64,15 @@ For reference, a naive "always predict the home team" baseline scores ~45% in La
 
 The stronger test is the current season, which the model was never tuned on. As of December 2026 it predicts **54%** of outcomes correctly (88 of 162 matches), against **41%** for always picking the home team. The live numbers are on the accuracy page.
 
-### Win/draw/loss chances
-
-Each match page also shows the chance of a home win, draw or away win. Each team's expected goals are turned into a Poisson distribution, and every possible scoreline is added up. The chances use their own, milder settings (0.1 home advantage, 0.2 team-strength weight), tuned on 2024/25 for realistic percentages: the scoreline settings were far too confident, saying 86% on average for matches they got right only 66% of the time this season.
-
 The tuning routes re-run the full backtest on every request, so like the sync routes they require the `CRON_SECRET`:
 
 ```bash
 curl -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/predictions/tune-v3
 ```
+
+### Win/draw/loss chances
+
+Each match page also shows the chance of a home win, draw or away win. Each team's expected goals are turned into a Poisson distribution, and every possible scoreline is added up. The bar uses each club's own colour, with draws in grey; clubs that share kit colours get different shades so no two teams look the same. The chances use their own, milder settings (0.1 home advantage, 0.2 team-strength weight), tuned on 2024/25 for realistic percentages: the scoreline settings were far too confident, saying 86% on average for matches they got right only 66% of the time this season.
 
 ---
 
