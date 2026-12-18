@@ -36,8 +36,8 @@ export default function StandingsPage() {
               <th className="py-3 px-2 text-center">W</th>
               <th className="py-3 px-2 text-center">D</th>
               <th className="py-3 px-2 text-center">L</th>
-              <th className="py-3 px-2 text-center">GF</th>
-              <th className="py-3 px-2 text-center">GA</th>
+              <th className="hidden py-3 px-2 text-center sm:table-cell">GF</th>
+              <th className="hidden py-3 px-2 text-center sm:table-cell">GA</th>
               <th className="py-3 px-2 text-center">GD</th>
               <th className="py-3 pl-2 pr-4 text-center font-bold text-foreground">Pts</th>
             </tr>
@@ -63,8 +63,8 @@ export default function StandingsPage() {
                 <td className="py-3 px-2 text-center text-chart-1">{row.won}</td>
                 <td className="py-3 px-2 text-center text-muted-foreground">{row.drawn}</td>
                 <td className="py-3 px-2 text-center text-chart-2">{row.lost}</td>
-                <td className="py-3 px-2 text-center text-muted-foreground">{row.gf}</td>
-                <td className="py-3 px-2 text-center text-muted-foreground">{row.ga}</td>
+                <td className="hidden py-3 px-2 text-center text-muted-foreground sm:table-cell">{row.gf}</td>
+                <td className="hidden py-3 px-2 text-center text-muted-foreground sm:table-cell">{row.ga}</td>
                 <td className={cn("py-3 px-2 text-center", row.gd > 0 ? "text-chart-1" : row.gd < 0 ? "text-chart-2" : "text-muted-foreground")}>
                   {row.gd > 0 ? `+${row.gd}` : row.gd}
                 </td>
