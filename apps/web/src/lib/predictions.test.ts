@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { outcome, isPredictionCorrect, pointsPerGame, predictScore, predictFromHistory, predictionAccuracy, MODEL_PARAMS } from "./predictions";
+import { outcome, isPredictionCorrect, pointsPerGame, predictScore, predictFromHistory, predictionAccuracy, MODEL_PARAMS, outcomeProbabilities } from "./predictions";
 
 describe("outcome", () => {
   it("identifies a home win", () => {
@@ -154,5 +154,24 @@ describe("model parameters", () => {
   it("uses the parameters it is given", () => {
     const result = predictScore(noHistory, { ...MODEL_PARAMS, homeAdvantage: 2 });
     expect(result.predictedHome).toBe(2);
+  });
+});
+
+describe("outcomeProbabilities", () => {
+  const even = { homeAttack: 1, homeDefense: 1, awayAttack: 1, awayDefense: 1, homePPG: 1, awayPPG: 1 };
+
+  it("always adds up to 100", () => {
+    const { home, draw, away } = outcomeProbabilities(even);
+    expect(home + draw + away).toBe(100);
+  });
+
+  it("gives even teams equal chances without home advantage", () => {
+    const { home, away } = outcomeProbabilities(even, { homeAdvantage: 0, strengthWeight: 0.2 });
+    expect(home).toBe(away);
+  });
+
+  it("favors the stronger team, even away from home", () => {
+    const { home, away } = outcomeProbabilities({ ...even, homePPG: 0.5, awayPPG: 2.5 });
+    expect(away).toBeGreaterThan(home);
   });
 });

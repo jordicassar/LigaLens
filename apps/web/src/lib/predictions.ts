@@ -85,6 +85,44 @@ export function predictScore(input: {
   };
 }
 
+export const PROBABILITY_PARAMS = { homeAdvantage: 0.1, strengthWeight: 0.2 };
+const MIN_EXPECTED_GOALS = 0.2;
+const MAX_GOALS = 10;
+
+function goalChances(expectedGoals: number): number[] {
+  const chances = [Math.exp(-expectedGoals)];
+  for (let goals = 1; goals <= MAX_GOALS; goals++) {
+    chances.push((chances[goals - 1] * expectedGoals) / goals);
+  }
+  return chances;
+}
+
+export function outcomeProbabilities(
+  p: Pick<ReturnType<typeof predictScore>, "homeAttack" | "homeDefense"
+  | "awayAttack" | "awayDefense" | "homePPG" | "awayPPG">,
+  params = PROBABILITY_PARAMS
+) : Record<Outcome, number> {
+  const strength = params.strengthWeight * (p.homePPG - p.awayPPG);
+  const expHome = (p.homeAttack + p.awayDefense) / 2 + params.homeAdvantage + strength;
+  const expAway = (p.awayAttack + p.homeDefense) / 2 - strength;
+
+  const homeGoals = goalChances(Math.max(MIN_EXPECTED_GOALS, expHome));
+  const awayGoals = goalChances(Math.max(MIN_EXPECTED_GOALS, expAway));
+
+
+  const totals = { home: 0, draw: 0, away: 0  };
+  homeGoals.forEach((homeChance, h) =>
+    awayGoals.forEach((awayChance, a) => {
+      totals[outcome(h, a)] += homeChance + awayChance;
+    })
+  );
+
+  const sum = totals.home + totals.draw + totals.away;
+  const home = Math.round((totals.home / sum) * 100);
+  const away = Math.round((totals.away / sum) * 100);
+  return { home, draw: 100 - home - away, away};
+}
+
 export function predictFromHistory(
   match: { homeTeamId: number, awayTeamId: number, date: Date },
   played: { homeTeamId: number, awayTeamId: number, homeScore: number | null; awayScore: number | null; date: Date}[],
