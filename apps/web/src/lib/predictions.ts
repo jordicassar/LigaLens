@@ -113,7 +113,7 @@ export function outcomeProbabilities(
   const totals = { home: 0, draw: 0, away: 0  };
   homeGoals.forEach((homeChance, h) =>
     awayGoals.forEach((awayChance, a) => {
-      totals[outcome(h, a)] += homeChance + awayChance;
+      totals[outcome(h, a)] += homeChance * awayChance;
     })
   );
 

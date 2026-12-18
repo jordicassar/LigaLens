@@ -170,6 +170,15 @@ describe("outcomeProbabilities", () => {
     expect(home).toBe(away);
   });
 
+  it("matches the exact Poisson answer for two teams expecting 1 goal each", () => {
+    const evenNoHomeAdvantage = { homeAttack: 1, homeDefense: 1, awayAttack: 1, awayDefense: 1, homePPG: 1, awayPPG: 1 };
+    expect(outcomeProbabilities(evenNoHomeAdvantage, { homeAdvantage: 0, strengthWeight: 0 })).toEqual({
+      home: 35,
+      draw: 30,
+      away: 35,
+    });
+  });
+
   it("favors the stronger team, even away from home", () => {
     const { home, away } = outcomeProbabilities({ ...even, homePPG: 0.5, awayPPG: 2.5 });
     expect(away).toBeGreaterThan(home);
