@@ -108,10 +108,19 @@ export default function MatchDetail({ params }: { params: Promise<{ id: string }
                   <div className="bg-border" style={{ width: `${breakdown.probabilities.draw}%` }} />
                   <div style={{ width: `${breakdown.probabilities.away}%`, backgroundColor: teamColor(match.awayTeam, "var(--chart-2)") }} />
                 </div>
-                <div className="mt-2 flex justify-between text-xs text-muted-foreground">
-                  <span>Home {breakdown.probabilities.home}%</span>
-                  <span>Draw {breakdown.probabilities.draw}%</span>
-                  <span>Away {breakdown.probabilities.away}%</span>
+                <div className="mt-2 flex flex-wrap justify-between gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                  <span className="flex items-center gap-1.5">
+                    <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: teamColor(match.homeTeam, "var(--chart-1)") }} />
+                    {match.homeTeam.name} {breakdown.probabilities.home}%
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-border ring-1 ring-muted-foreground/40" />
+                    Draw {breakdown.probabilities.draw}%
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: teamColor(match.awayTeam, "var(--chart-2)") }} />
+                    {match.awayTeam.name} {breakdown.probabilities.away}%
+                  </span>
                 </div>
               </div>
 
