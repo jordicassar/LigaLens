@@ -40,18 +40,6 @@ model Match {
   awayTeamId Int
   homeTeam   Team @relation("HomeTeam", fields: [homeTeamId], references: [id])
   awayTeam   Team @relation("AwayTeam", fields: [awayTeamId], references: [id])
-
-  prediction Prediction?
-}
-
-model Prediction {
-  id             Int   @id @default(autoincrement())
-  predictedHome  Int
-  predictedAway  Int
-  createdAt      DateTime @default(now())
-
-  matchId Int   @unique
-  match   Match @relation(fields: [matchId], references: [id])
 }
 
 model Player {
