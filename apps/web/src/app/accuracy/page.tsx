@@ -60,7 +60,7 @@ export default function Accuracy() {
                                 />
                             </svg>
                             <div className="absolute inset-0 flex flex-col items-center justify-center">
-                                <span className="text-3xl font-extrabold text-foreground">{pct}%</span>
+                                <span className="text-3xl font-extrabold tabular-nums text-foreground">{pct}%</span>
                                 <span className="text-[11px] text-muted-foreground">Accuracy</span>
                             </div>
                         </div>
@@ -145,7 +145,7 @@ function StatCard({
                 <Icon className={`h-5 w-5 ${iconClass}`} />
                 <span className="text-sm font-medium text-muted-foreground">{label}</span>
             </div>
-            <p className={`text-4xl font-extrabold ${highlight ? "text-primary" : "text-foreground"}`}>{value}</p>
+            <p className={`text-4xl font-extrabold tabular-nums ${highlight ? "text-primary" : "text-foreground"}`}>{value}</p>
             <p className="mt-1 text-xs text-muted-foreground">{description}</p>
         </div>
     );

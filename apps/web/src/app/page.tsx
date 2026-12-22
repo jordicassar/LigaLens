@@ -83,7 +83,7 @@ function HomeContent() {
             <Trophy className="h-4 w-4 text-primary" />
             <span className="text-xs font-semibold uppercase tracking-widest text-primary">LaLiga {seasonLabel(CURRENT_SEASON)}</span>
           </div>
-          <h1 className="mb-3 text-4xl font-extrabold leading-tight tracking-tight text-foreground md:text-5xl">
+          <h1 className="mb-3 font-feature text-4xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
             Data-Driven<br />
             <span className="text-primary">Match Predictions</span>
           </h1>
@@ -185,7 +185,7 @@ export default function Home() {
 function HeroStat({ value, label }: { value: number; label: string }) {
   return (
     <div>
-      <p className="text-3xl font-bold text-foreground">{value}</p>
+      <p className="text-3xl font-bold tabular-nums text-foreground">{value}</p>
       <p className="text-xs uppercase tracking-wide text-muted-foreground">{label}</p>
     </div>
   );

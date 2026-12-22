@@ -42,7 +42,7 @@ export default function StandingsPage() {
               <th className="py-3 pl-2 pr-4 text-center font-bold text-foreground">Pts</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="tabular-nums">
             {rows.map((row, i) => (
               <tr
                 key={row.team.id}
