@@ -1,5 +1,7 @@
 {
     "crons": [
-        { "path": "/api/sync/fixtures", "schedule": "0 5 * * *"}
+        { "path": "/api/sync/fixtures", "schedule": "0 5 * * *" },
+        { "path": "/api/sync/players", "schedule": "0 3 * * *" },
+        { "path": "/api/sync/teams", "schedule": "0 4 * * *" }
     ]
 }

@@ -88,7 +88,7 @@ LigaLens combines two free football APIs, because neither free tier covers every
 
 Clubs are linked across the two APIs by stored IDs (`externalId` for API-Sports, `fdId` for football-data), so a team's stadium, squad and matches belong to one record. Every match carries a `season`, and the site shows only the current one (worked out from the date in `lib/season.ts`); relegated clubs stay in the database as history but aren't shown.
 
-**Free-tier limits:** API-Sports allows 100 requests a day, so squad and stadium syncs are spread across runs; football-data allows 10 requests a minute.
+**Free-tier limits:** API-Sports allows 100 requests a day, so the squad and stadium syncs refresh 2–3 clubs a day, covering every club once a week; football-data allows 10 requests a minute.
 
 ---
 
@@ -117,11 +117,11 @@ Then, in another terminal, seed the data. The sync routes require the `CRON_SECR
 set -a && source apps/web/.env.local && set +a
 curl -X POST -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/sync           # 2024/25 teams + results (API-Sports)
 curl -X POST -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/sync/fixtures  # current-season fixtures + results (football-data)
-curl -X POST -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/sync/players   # squads (rate-limited, re-run to finish)
-curl -X POST -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/sync/teams     # venue + manager (rate-limited, re-run to finish)
+curl -X POST -H "Authorization: Bearer $CRON_SECRET" "http://localhost:3000/api/sync/players?all=true"   # squads for every club
+curl -X POST -H "Authorization: Bearer $CRON_SECRET" "http://localhost:3000/api/sync/teams?all=true"     # venue + manager for every club
 ```
 
-The `live_season_data` migration links the current season's clubs to football-data, so run the migrations before `/api/sync/fixtures`. In production it runs nightly via Vercel Cron; locally, re-run it to pick up new results and rescheduled matches. The team and squad syncs refresh every current-season club and take a few minutes because of API-Sports' rate limit, so run them locally (pointing `DATABASE_URL` at production when refreshing the live site) rather than through Vercel.
+The `live_season_data` migration links the current season's clubs to football-data, so run the migrations before `/api/sync/fixtures`. In production it runs nightly via Vercel Cron; locally, re-run it to pick up new results and rescheduled matches. Without `?all=true`, the team and squad syncs refresh only that day's 2–3 clubs, which is what the daily cron jobs do. With it, they refresh every current-season club, which takes a few minutes because of API-Sports' rate limit. That's too long for a Vercel function, so run it locally (pointing `DATABASE_URL` at production when refreshing the live site), for example after a transfer window.
 
 Predictions are computed on the fly from match history on each request, so there's no prediction-generation step to run.
 
@@ -142,7 +142,7 @@ CI never touches a real database: a dummy `DATABASE_URL` is set so `prisma gener
 
 Deployment is handled by Vercel: pull requests get preview deployments, and merges to `main` deploy to the [live demo](https://ligalens.vercel.app/).
 
-A [Vercel Cron job](apps/web/vercel.json) calls `/api/sync/fixtures` every night at 05:00 UTC, so new results and rescheduled matches are picked up automatically. Vercel sends the `CRON_SECRET` with each call, so the route stays protected.
+A [Vercel Cron job](apps/web/vercel.json) calls `/api/sync/fixtures` every night at 05:00 UTC, so new results and rescheduled matches are picked up automatically. Vercel sends the `CRON_SECRET` with each call, so the route stays protected. Two more jobs refresh squads (03:00 UTC) and stadiums and managers (04:00 UTC) for that day's clubs.
 
 ---
 
