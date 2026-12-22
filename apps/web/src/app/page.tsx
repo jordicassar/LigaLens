@@ -184,7 +184,7 @@ export default function Home() {
 
 function HeroStat({ value, label }: { value: number; label: string }) {
   return (
-    <div>
+    <div className="text-center">
       <p className="text-3xl font-bold text-foreground">{value}</p>
       <p className="text-xs uppercase tracking-wide text-muted-foreground">{label}</p>
     </div>
