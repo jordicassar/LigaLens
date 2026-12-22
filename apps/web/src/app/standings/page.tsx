@@ -48,7 +48,7 @@ export default function StandingsPage() {
                 key={row.team.id}
                 className={cn(
                   "border-b border-border/50 transition-colors hover:bg-accent/30 last:border-b-0",
-                  i < 4 && "border-l-2 border-l-primary",
+                  i < 4 && "border-l-2 border-l-chart-1",
                   i >= 17 && "border-l-2 border-l-chart-2"
                 )}
               >
@@ -78,7 +78,7 @@ export default function StandingsPage() {
       {rows.length > 0 && (
         <div className="mt-4 flex flex-col gap-1 text-xs text-muted-foreground">
           <p className="flex items-center gap-2 text-foreground">
-            <span className="h-3 w-0.5 bg-primary" />
+            <span className="h-3 w-0.5 bg-chart-1" />
             Champions League places: the top four clubs qualify at the end of the season.
           </p>
           <p className="flex items-center gap-2 text-foreground">
