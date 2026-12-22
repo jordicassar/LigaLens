@@ -2,6 +2,9 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireSyncSecret } from "@/lib/auth";
 import { currentSeasonTeams } from "@/lib/season";
+import { teamsToSync } from "@/lib/syncSchedule";
+
+export const maxDuration = 60;
 
 interface ApiSquadPlayer {
   id: number;
@@ -19,15 +22,16 @@ export async function POST(request: Request) {
   if (denied) return denied;
 
   try {
-    const teams = await prisma.team.findMany({
+    const allTeams = await prisma.team.findMany({
       where: { ...currentSeasonTeams, externalId: { not: null } },
       orderBy: { name: "asc" },
     });
+    const teams = teamsToSync(allTeams, request);
     const updated: string[] = [];
     const skipped: string[] = [];
     let removed = 0;
 
-    for (const team of teams) {
+    for (const [i, team] of teams.entries()) {
       const res = await fetch(`https://v3.football.api-sports.io/players/squads?team=${team.externalId}`, {
         headers: { "x-apisports-key": process.env.FOOTBALL_API_KEY! },
       });
@@ -53,7 +57,7 @@ export async function POST(request: Request) {
         updated.push(`${team.name} (${players.length})`);
       }
 
-      await new Promise((resolve) => setTimeout(resolve, 7000));
+      if (i < teams.length - 1) await new Promise((resolve) => setTimeout(resolve, 7000));
     }
 
     return NextResponse.json({ message: "Players synced", updated, skipped, removed });
@@ -62,3 +66,5 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: "Failed to sync players" }, { status: 500 });
   }
 }
+
+export const GET = POST;

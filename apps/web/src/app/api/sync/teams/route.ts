@@ -3,6 +3,9 @@ import { prisma } from "@/lib/prisma";
 import { requireSyncSecret } from "@/lib/auth";
 import { pickCurrentCoach, type ApiCoach } from "@/lib/footballApi";
 import { currentSeasonTeams } from "@/lib/season";
+import { teamsToSync } from "@/lib/syncSchedule";
+
+export const maxDuration = 60;
 
 const API = "https://v3.football.api-sports.io";
 
@@ -11,15 +14,16 @@ export async function POST(request: Request) {
   if (denied) return denied;
 
   try {
-    const teams = await prisma.team.findMany({
+    const allTeams = await prisma.team.findMany({
       where: { ...currentSeasonTeams, externalId: { not: null } },
       orderBy: { name: "asc" },
     });
+    const teams = teamsToSync(allTeams, request);
     const headers = { "x-apisports-key": process.env.FOOTBALL_API_KEY! };
     const updated: string[] = [];
     const skipped: string[] = [];
 
-    for (const team of teams) {
+    for (const [i, team] of teams.entries()) {
       const teamRes = await fetch(`${API}/teams?id=${team.externalId}`, { headers });
       const teamData = (await teamRes.json()) as {
         response?: { venue?: { name?: string; city?: string; capacity?: number; image?: string } }[];
@@ -29,7 +33,6 @@ export async function POST(request: Request) {
       const coachRes = await fetch(`${API}/coachs?team=${team.externalId}`, { headers });
       const coachData = (await coachRes.json()) as { response?: ApiCoach[] };
       const coach = pickCurrentCoach(coachData.response ?? [], team.externalId!);
-
       if (!venue && !coach) {
         skipped.push(team.name);
       } else {
@@ -48,7 +51,7 @@ export async function POST(request: Request) {
         updated.push(team.name);
       }
 
-      await new Promise((resolve) => setTimeout(resolve, 14000));
+      if (i < teams.length - 1) await new Promise((resolve) => setTimeout(resolve, 14000));
     }
 
     return NextResponse.json({ message: "Team info sync complete", updated, skipped });
@@ -57,3 +60,5 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: "Failed to sync teams" }, { status: 500 });
   }
 }
+
+export const GET = POST;
