@@ -62,7 +62,7 @@ The model was built iteratively and measured against a **leak-free backtest**: e
 
 For reference, a naive "always predict the home team" baseline scores ~45% in La Liga, so the tuned model beats it.
 
-The stronger test is the current season, which the model was never tuned on. As of December 2026 it predicts **54%** of outcomes correctly (88 of 162 matches), against **41%** for always picking the home team. The live numbers are on the accuracy page.
+The stronger test is the current season, which the model was never tuned on. As of December 2026 it predicts **56%** of outcomes correctly (96 of 172 matches), against **42%** for always picking the home team. The live numbers are on the accuracy page.
 
 The tuning routes re-run the full backtest on every request, so like the sync routes they require the `CRON_SECRET`:
 
