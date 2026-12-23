@@ -28,10 +28,10 @@ export default function Navbar() {
               key={href}
               href={href}
               className={cn(
-                "rounded-md px-4 py-2 text-sm font-medium transition-colors",
+                "px-4 py-2 text-sm font-medium transition-colors",
                 pathname === href
-                  ? "bg-primary/10 text-primary font-semibold"
-                  : "text-foreground hover:bg-accent"
+                  ? "text-primary font-semibold"
+                  : "text-foreground"
               )}
             >
               {label}
