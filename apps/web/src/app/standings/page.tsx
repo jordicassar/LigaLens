@@ -4,12 +4,13 @@ import Link from "next/link";
 import { Trophy } from "lucide-react";
 import PageWrapper from "@/components/layout/PageWrapper";
 import { cn } from "@/lib/utils";
-import type { StandingsRow } from "@/lib/types";
+import type { StandingsEntry } from "@/lib/types";
+import FormGuide from "@/components/team/FormGuide";
 import { CURRENT_SEASON, seasonLabel } from "@/lib/season";
 import Image from "next/image";
 
 export default function StandingsPage() {
-  const [rows, setRows] = useState<StandingsRow[]>([]);
+  const [rows, setRows] = useState<StandingsEntry[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -39,6 +40,7 @@ export default function StandingsPage() {
               <th className="hidden py-3 px-2 text-center sm:table-cell">GF</th>
               <th className="hidden py-3 px-2 text-center sm:table-cell">GA</th>
               <th className="py-3 px-2 text-center">GD</th>
+              <th className="hidden py-3 px-2 text-center md:table-cell">Form</th>
               <th className="py-3 pl-2 pr-4 text-center font-bold text-foreground">Pts</th>
             </tr>
           </thead>
@@ -67,6 +69,9 @@ export default function StandingsPage() {
                 <td className="hidden py-3 px-2 text-center text-muted-foreground sm:table-cell">{row.ga}</td>
                 <td className={cn("py-3 px-2 text-center", row.gd > 0 ? "text-chart-1" : row.gd < 0 ? "text-chart-2" : "text-muted-foreground")}>
                   {row.gd > 0 ? `+${row.gd}` : row.gd}
+                </td>
+                <td className="hidden py-3 px-2 md:table-cell">
+                  <div className="flex justify-center"><FormGuide form={row.form} /></div>
                 </td>
                 <td className="py-3 pl-2 pr-4 text-center font-bold text-foreground">{row.pts}</td>
               </tr>

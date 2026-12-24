@@ -11,6 +11,8 @@ import type { TeamProfile, Prediction } from "@/lib/types";
 import NotFound from "@/app/not-found";
 import { useApi } from "@/lib/useApi";
 import { CURRENT_SEASON, seasonLabel } from "@/lib/season";
+import { recentForm } from "@/lib/form";
+import FormGuide from "@/components/team/FormGuide";
 
 export default function TeamDetail({ params }: { params: Promise<{ id: string }> }) {
   const [activeTab, setActiveTab] = useState<"upcoming" | "history" | "squad">("history");
@@ -74,6 +76,10 @@ export default function TeamDetail({ params }: { params: Promise<{ id: string }>
                 LaLiga {seasonLabel(CURRENT_SEASON)}
               </Badge>
               <span className="text-sm text-muted-foreground">{winRate}% win rate</span>
+            </div>
+            <div className="mt-2 flex items-center gap-2">
+              <span className="text-xs uppercase tracking-wider text-muted-foreground">Form</span>
+              <FormGuide form={recentForm(team.team.id, team.matches)} />
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
               {team.team.manager && (

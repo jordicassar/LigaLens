@@ -90,6 +90,8 @@ export interface Breakdown {
   h2hMatches: H2HMatch[];
 }
 
+export type FormResult = "W" | "D" | "L";
+
 export interface StandingsRow {
   team: { id: number; name: string; crest: string | null };
   played: number;
@@ -100,6 +102,10 @@ export interface StandingsRow {
   ga: number;
   gd: number;
   pts: number;
+}
+
+export interface StandingsEntry extends StandingsRow {
+  form: FormResult[];
 }
 
 export interface Accuracy {
