@@ -50,6 +50,12 @@ export async function POST(request: Request) {
     }
 
     revalidateTag(ACCURACY_TAG, "max");
+
+    await prisma.syncStatus.upsert({
+      where: { job: "fixtures" },
+      update: { finishedAt: new Date() },
+      create: { job: "fixtures", finishedAt: new Date() },
+    });
     
     return NextResponse.json({ message: "Fixtures sync complete", synced, unmatched });
   } catch (error) {

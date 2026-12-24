@@ -52,3 +52,8 @@ model Player {
   teamId        Int
   team          Team  @relation(fields: [teamId], references: [id])
 }
+
+model SyncStatus {
+  job         String  @id
+  finishedAt  DateTime
+}
