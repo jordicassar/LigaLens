@@ -7,7 +7,7 @@ interface PageWrapperProps {
 
 export default function PageWrapper({ children, className }: PageWrapperProps) {
   return (
-    <main className={cn("mx-auto max-w-7xl px-4 pt-24 pb-16 sm:px-6 lg:px-8", className)}>
+    <main className={cn("mx-auto max-w-7xl px-4 pt-28 pb-16 sm:px-6 md:pt-24 lg:px-8", className)}>
       {children}
     </main>
   );

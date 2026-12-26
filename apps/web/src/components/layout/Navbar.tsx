@@ -16,13 +16,13 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col px-4 py-2 sm:px-6 md:h-16 md:flex-row md:items-center md:justify-between md:py-0 lg:px-8">
         <Link href="/" className="flex items-center gap-2 font-bold text-xl tracking-tight text-foreground hover:text-primary transition-colors">
           <LogoMark className="h-7 w-7 text-foreground" />
           LigaLens
         </Link>
 
-        <nav className="flex items-center gap-1">
+        <nav className="-ml-4 flex items-center gap-1 md:ml-0">
           {navLinks.map(({ href, label }) => (
             <Link
               key={href}
