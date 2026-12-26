@@ -1,5 +1,5 @@
 "use client";
-import { useState, use } from "react";
+import { useState, useEffect, use } from "react";
 import Image from "next/image";
 import { Trophy, XCircle, Minus, Calendar, BarChart3, TrendingUp, TrendingDown, User, MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -7,12 +7,13 @@ import { cn } from "@/lib/utils";
 import PageWrapper from "@/components/layout/PageWrapper";
 import HistoryCard from "@/components/match/HistoryCard";
 import MatchCard from "@/components/match/MatchCard";
-import type { TeamProfile, Prediction } from "@/lib/types";
+import type { TeamProfile, Prediction, StandingsEntry } from "@/lib/types";
 import NotFound from "@/app/not-found";
 import { useApi } from "@/lib/useApi";
 import { CURRENT_SEASON, seasonLabel } from "@/lib/season";
 import { recentForm } from "@/lib/form";
 import FormGuide from "@/components/team/FormGuide";
+import { venueRecords, ordinal, type VenueRecord } from "@/lib/teamRecord";
 
 export default function TeamDetail({ params }: { params: Promise<{ id: string }> }) {
   const [activeTab, setActiveTab] = useState<"upcoming" | "history" | "squad">("history");
@@ -20,6 +21,18 @@ export default function TeamDetail({ params }: { params: Promise<{ id: string }>
   const [storePrediction, setStorePrediction] = useState<Record<number, Prediction>>({});
   const { id } = use(params);
   const { data: team, notFound } = useApi<TeamProfile>(`/api/teams/${id}`);
+  const [position, setPosition] = useState<number | null>(null);
+
+  // League position from the standings; if that request fails, the position is just left out.
+  useEffect(() => {
+    fetch("/api/standings")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((rows: StandingsEntry[]) => {
+        const index = rows.findIndex((row) => row.team.id === Number(id));
+        setPosition(index >= 0 ? index + 1 : null);
+      })
+      .catch(() => {});
+  }, [id]);
 
   if (notFound) return <NotFound />;
   if (!team) return (
@@ -33,6 +46,7 @@ export default function TeamDetail({ params }: { params: Promise<{ id: string }>
   const upcomingMatches = team.matches.filter((m) => m.homeScore === null);
   const playedMatches   = team.matches.filter((m) => m.homeScore !== null);
   const teamId          = parseInt(id);
+  const { home, away } = venueRecords(team.team.id, team.matches);
   const winRate         = team.stats.matchesPlayed > 0
     ? Math.round((team.stats.wins / team.stats.matchesPlayed) * 100)
     : 0;
@@ -60,7 +74,6 @@ export default function TeamDetail({ params }: { params: Promise<{ id: string }>
     }
     setIsLoading(null);
   }
-
   return (
     <PageWrapper>
       <section className="relative mb-10 overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card via-card to-primary/5 p-8">
@@ -75,11 +88,16 @@ export default function TeamDetail({ params }: { params: Promise<{ id: string }>
               <Badge className="border-primary/20 bg-primary/10 text-primary hover:bg-primary/10">
                 LaLiga {seasonLabel(CURRENT_SEASON)}
               </Badge>
+              {position && <span className="text-sm font-semibold text-foreground">{ordinal(position)}</span>}
               <span className="text-sm text-muted-foreground">{winRate}% win rate</span>
             </div>
             <div className="mt-2 flex items-center gap-2">
               <span className="text-xs uppercase tracking-wider text-muted-foreground">Form</span>
               <FormGuide form={recentForm(team.team.id, team.matches)} />
+            </div>
+            <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+              <span><span className="font-medium text-foreground">Home</span> {recordText(home)}</span>
+              <span><span className="font-medium text-foreground">Away</span> {recordText(away)}</span>
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
               {team.team.manager && (
@@ -186,4 +204,8 @@ export default function TeamDetail({ params }: { params: Promise<{ id: string }>
       )}
     </PageWrapper>
   );
+}
+
+function recordText({ won, drawn, lost }: VenueRecord) {
+  return `${won}W ${drawn}D ${lost}L`;
 }
