@@ -28,7 +28,7 @@ export default function Navbar() {
               key={href}
               href={href}
               className={cn(
-                "shrink-0 whitespace-nowrap rounded-lg border px-4 py-1.5 text-sm font-medium transition-colors md:rounded-none md:border-0 md:bg-transparent md:py-2",
+                "min-w-[40%] shrink-0 whitespace-nowrap rounded-lg border px-4 py-1.5 text-center text-sm font-medium transition-colors md:min-w-0 md:rounded-none md:border-0 md:bg-transparent md:py-2",
                 pathname === href
                   ? "border-primary bg-card font-semibold text-primary"
                   : "border-border bg-card text-foreground"
