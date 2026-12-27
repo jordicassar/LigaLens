@@ -106,7 +106,7 @@ export default function TeamDetail({ params }: { params: Promise<{ id: string }>
                 </span>
               )}
               {team.team.stadium && (
-                <span className="flex items-center gap-1 md:items-center">
+                <span className="flex items-start gap-1 md:items-center">
                   <MapPin className="mt-[3px] h-3.5 w-3.5 shrink-0 md:mt-0" />{team.team.stadium}{team.team.stadiumCity ? `, ${team.team.stadiumCity}` : ""}{team.team.stadiumCapacity ? ` · ${team.team.stadiumCapacity.toLocaleString()}` : ""}
                 </span>
               )}
