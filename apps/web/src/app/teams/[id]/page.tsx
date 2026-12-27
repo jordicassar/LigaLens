@@ -84,7 +84,7 @@ export default function TeamDetail({ params }: { params: Promise<{ id: string }>
           )}
           <div>
             <h1 className="text-3xl font-extrabold text-foreground md:text-4xl">{team.team.name}</h1>
-            <div className="mt-2 flex-col items-start gap-1 md:flex-row md:items-center md:gap-3">
+            <div className="mt-2 flex flex-col items-start gap-1 md:flex-row md:items-center md:gap-3">
               <Badge className="border-primary/20 bg-primary/10 text-primary hover:bg-primary/10">
                 LaLiga {seasonLabel(CURRENT_SEASON)}
               </Badge>
