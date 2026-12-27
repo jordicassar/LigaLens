@@ -84,7 +84,7 @@ export default function TeamDetail({ params }: { params: Promise<{ id: string }>
           )}
           <div>
             <h1 className="text-3xl font-extrabold text-foreground md:text-4xl">{team.team.name}</h1>
-            <div className="mt-2 flex flex-col items-start gap-1 md:flex-row md:items-center md:gap-3">
+            <div className="mt-2 flex flex-col items-start gap-2 md:flex-row md:items-center md:gap-3">
               <Badge className="border-primary/20 bg-primary/10 text-primary hover:bg-primary/10">
                 LaLiga {seasonLabel(CURRENT_SEASON)}
               </Badge>
@@ -95,19 +95,19 @@ export default function TeamDetail({ params }: { params: Promise<{ id: string }>
               <span className="text-xs uppercase tracking-wider text-muted-foreground">Form</span>
               <FormGuide form={recentForm(team.team.id, team.matches)} />
             </div>
-            <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground md:gap-y-4">
               <span><span className="font-medium text-foreground">Home</span> {recordText(home)}</span>
               <span><span className="font-medium text-foreground">Away</span> {recordText(away)}</span>
             </div>
-            <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground md:gap-y-4">
               {team.team.manager && (
                 <span className="flex items-center gap-1">
                   <User className="h-3.5 w-3.5" />{team.team.manager}
                 </span>
               )}
               {team.team.stadium && (
-                <span className="flex items-center gap-1">
-                  <MapPin className="h-3.5 w-3.5" />{team.team.stadium}{team.team.stadiumCity ? `, ${team.team.stadiumCity}` : ""}{team.team.stadiumCapacity ? ` · ${team.team.stadiumCapacity.toLocaleString()}` : ""}
+                <span className="flex items-center gap-1 md:items-center">
+                  <MapPin className="mt-[3px] h-3.5 w-3.5 shrink-0 md:mt-0" />{team.team.stadium}{team.team.stadiumCity ? `, ${team.team.stadiumCity}` : ""}{team.team.stadiumCapacity ? ` · ${team.team.stadiumCapacity.toLocaleString()}` : ""}
                 </span>
               )}
             </div>
