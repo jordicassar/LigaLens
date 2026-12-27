@@ -127,7 +127,7 @@ export default function TeamDetail({ params }: { params: Promise<{ id: string }>
           );
           const tileClass = "flex flex-col items-center rounded-xl border border-border bg-card p-4 text-center";
           return href ? (
-            <Link key={label} href={`/teams/${id}/${href}`} className={cn(tileClass, "transition-all hover:border-primary/40 hover:shadow-md hover:shadow-primary/5")}>
+            <Link key={label} href={`/teams/${id}/${href}`} className={cn(tileClass, "transition-all hover:border-primary hover:shadow-md hover:shadow-primary/5")}>
               {content}
             </Link>
           ) : (

@@ -43,7 +43,7 @@ export default function HistoryCard({ match, teamId }: Props) {
     <Link
       href={`/matches/${match.id}`}
       className={cn(
-        "block rounded-xl border border-border bg-card p-4 transition-all hover:border-primary/40 hover:shadow-md hover:shadow-primary/5",
+        "block rounded-xl border border-border bg-card p-4 transition-all hover:border-primary hover:shadow-md hover:shadow-primary/5",
         result && borderStyle[result]
       )}
     >

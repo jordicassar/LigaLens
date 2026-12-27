@@ -17,7 +17,7 @@ export default function MatchCard({ match, prediction, isLoading, onPredict }: P
   const isUpcoming = match.homeScore === null;
 
   return (
-    <Link href={`/matches/${match.id}`} className="flex flex-col rounded-xl border border-border bg-card p-4 transition-all hover:border-primary/40 hover:shadow-md hover:shadow-primary/5">
+    <Link href={`/matches/${match.id}`} className="flex flex-col rounded-xl border border-border bg-card p-4 transition-all hover:border-primary hover:shadow-md hover:shadow-primary/5">
       <div className="mb-3 flex justify-end">
         <Badge
           variant={isUpcoming ? "outline" : "secondary"}
