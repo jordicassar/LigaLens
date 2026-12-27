@@ -136,7 +136,7 @@ export default function TeamDetail({ params }: { params: Promise<{ id: string }>
         })}
       </div>
 
-      <div className="mb-6 flex gap-1 rounded-xl border border-border bg-card p-1">
+      <div className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:gap-1 md:overflow-visible md:rounded-xl md:border md:border-border md:bg-card md:p-1">
         {[
           { key: "upcoming", label: "Upcoming Matches" },
           { key: "history", label: "Past Matches" },
@@ -144,19 +144,19 @@ export default function TeamDetail({ params }: { params: Promise<{ id: string }>
         ]
           .filter(({ key }) => key !== "upcoming" || upcomingMatches.length > 0)
           .map(({ key, label }) => (
-          <button
-            key={key}
-            onClick={() => setActiveTab(key as "upcoming" | "history" | "squad")}
-            className={cn(
-              "flex-1 rounded-lg py-2 text-sm font-medium transition-colors",
-              activeTab === key 
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground" 
-            )}
-          >
-          {label}
-          </button>
-        ))} 
+            <button
+              key={key}
+              onClick={() => setActiveTab(key as "upcoming" | "history" | "squad")}
+              className={cn(
+                "min-w-[40%] shrink-0 whitespace-nowrap rounded-lg border px-4 py-1.5 text-sm font-medium transition-colors md:min-w-0 md:flex-1 md:border-0 md:py-2",
+                activeTab === key
+                  ? "border-primary bg-card font-semibold text-primary md:bg-primary md:font-medium md:text-primary-foreground"
+                  : "border-border bg-card text-foreground md:bg-transparent md:text-muted-foreground md:hover:text-foreground"
+              )}
+            >
+              {label}
+            </button>
+          ))}
       </div>
 
       {activeTab === "upcoming" && (
