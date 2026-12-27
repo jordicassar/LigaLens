@@ -84,12 +84,12 @@ export default function TeamDetail({ params }: { params: Promise<{ id: string }>
           )}
           <div>
             <h1 className="text-3xl font-extrabold text-foreground md:text-4xl">{team.team.name}</h1>
-            <div className="mt-2 flex items-center gap-3">
+            <div className="mt-2 flex-col items-start gap-1 md:flex-row md:items-center md:gap-3">
               <Badge className="border-primary/20 bg-primary/10 text-primary hover:bg-primary/10">
                 LaLiga {seasonLabel(CURRENT_SEASON)}
               </Badge>
               {position && <span className="text-sm font-semibold text-foreground">{ordinal(position)}</span>}
-              <span className="text-sm text-muted-foreground">{winRate}% win rate</span>
+              <span className="whitespace-nowrap text-sm text-muted-foreground">{winRate}% win rate</span>
             </div>
             <div className="mt-2 flex items-center gap-2">
               <span className="text-xs uppercase tracking-wider text-muted-foreground">Form</span>
