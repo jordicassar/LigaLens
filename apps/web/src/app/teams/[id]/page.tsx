@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, use } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Trophy, XCircle, Minus, Calendar, BarChart3, TrendingUp, TrendingDown, User, MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -52,10 +53,10 @@ export default function TeamDetail({ params }: { params: Promise<{ id: string }>
     : 0;
 
   const statTiles = [
-    { label: "Wins",           value: team.stats.wins,          icon: Trophy,       color: "text-chart-1" },
-    { label: "Draws",          value: team.stats.draws,         icon: Minus,        color: "text-chart-3" },
-    { label: "Losses",         value: team.stats.losses,        icon: XCircle,      color: "text-chart-2" },
-    { label: "Upcoming",       value: upcomingMatches.length,   icon: Calendar,     color: "text-chart-4" },
+    { label: "Wins",           value: team.stats.wins,          icon: Trophy,       color: "text-chart-1",          href: "wins" },
+    { label: "Draws",          value: team.stats.draws,         icon: Minus,        color: "text-chart-3",          href: "draws" },
+    { label: "Losses",         value: team.stats.losses,        icon: XCircle,      color: "text-chart-2",          href: "losses" },
+    { label: "Upcoming",       value: upcomingMatches.length,   icon: Calendar,     color: "text-chart-4",          href: "upcoming" },
     { label: "Played",         value: team.stats.matchesPlayed, icon: BarChart3,    color: "text-muted-foreground" },
     { label: "Goals Scored",   value: team.stats.goalsScored,   icon: TrendingUp,   color: "text-chart-1" },
     { label: "Goals Conceded", value: team.stats.goalsConceded, icon: TrendingDown, color: "text-chart-2" },
@@ -116,13 +117,23 @@ export default function TeamDetail({ params }: { params: Promise<{ id: string }>
       </section>
 
       <div className={cn("mb-12 grid grid-cols-2 gap-3 sm:grid-cols-4", statTiles.length === 7 ? "lg:grid-cols-7" : "lg:grid-cols-6")}>
-        {statTiles.map(({ label, value, icon: Icon, color }) => (
-          <div key={label} className="flex flex-col items-center rounded-xl border border-border bg-card p-4 text-center">
-            <Icon className={cn("mb-2 h-5 w-5", color)} />
-            <p className="text-2xl font-bold text-foreground">{value}</p>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{label}</p>
-          </div>
-        ))}
+        {statTiles.map(({ label, value, icon: Icon, color, href }) => {
+          const content = (
+            <>
+              <Icon className={cn("mb-2 h-5 w-5", color)} />
+              <p className="text-2xl font-bold text-foreground">{value}</p>
+              <p className="mt-0.5 text-[11px] text-muted-foreground">{label}</p>
+            </>
+          );
+          const tileClass = "flex flex-col items-center rounded-xl border border-border bg-card p-4 text-center";
+          return href ? (
+            <Link key={label} href={`/teams/${id}/${href}`} className={cn(tileClass, "transition-all hover:border-primary/40 hover:shadow-md hover:shadow-primary/5")}>
+              {content}
+            </Link>
+          ) : (
+            <div key={label} className={tileClass}>{content}</div>
+          );
+        })}
       </div>
 
       <div className="mb-6 flex gap-1 rounded-xl border border-border bg-card p-1">
