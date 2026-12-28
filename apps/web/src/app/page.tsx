@@ -109,7 +109,7 @@ function HomeContent() {
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8">
           {teams.map((team) => (
             <Link href={`/teams/${team.id}`} key={team.id}>
-              <div className="group flex flex-col items-center rounded-xl border border-border bg-card p-4 text-center transition-all hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5">
+              <div className="group flex flex-col items-center rounded-xl border border-border bg-card p-4 text-center transition-all hover:border-primary hover:shadow-lg hover:shadow-primary/5">
                 {team.crest && (
                   <Image
                     src={team.crest}
@@ -207,7 +207,7 @@ function FilterPill({
         "flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors",
         active
           ? "bg-primary text-primary-foreground"
-          : "border border-border bg-card text-muted-foreground hover:border-primary/50 hover:text-foreground"
+          : "border border-border bg-card text-muted-foreground hover:border-primary hover:text-foreground"
       )}
     >
       {children}
