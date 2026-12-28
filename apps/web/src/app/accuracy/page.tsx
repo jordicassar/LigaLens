@@ -100,7 +100,6 @@ export default function Accuracy() {
                             value={`${pct}%`}
                             description={`Always picking the home team would get ${Math.round(accuracy.homeWinBaseline)}%`}
                             iconClass="text-primary"
-                            highlight
                         />
                         <StatCard
                             icon={Crosshair}
@@ -130,22 +129,20 @@ function StatCard({
     value,
     description,
     iconClass,
-    highlight = false,
 }: {
     icon: React.ElementType;
     label: string;
     value: string | number;
     description: string;
     iconClass: string;
-    highlight?: boolean;
 }) {
     return (
-        <div className={`rounded-xl border p-5 ${highlight ? "border-primary/30 bg-primary/5" : "border-border bg-card"}`}>
+        <div className="rounded-xl border border-border bg-card p-5">
             <div className="mb-3 flex items-center gap-2">
                 <Icon className={`h-5 w-5 ${iconClass}`} />
                 <span className="text-sm font-medium text-muted-foreground">{label}</span>
             </div>
-            <p className={`text-4xl font-extrabold tabular-nums ${highlight ? "text-primary" : "text-foreground"}`}>{value}</p>
+            <p className="text-4xl font-extrabold tabular-nums text-foreground">{value}</p>
             <p className="mt-1 text-xs text-muted-foreground">{description}</p>
         </div>
     );
