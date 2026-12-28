@@ -32,11 +32,14 @@ La Liga match prediction app. Predicts scorelines with a tuned, leak-free statis
 
 - **Match predictions**: scoreline predictions for every current-season fixture from a tuned, leak-free statistical model (attack/defense, home advantage, team strength)
 - **Prediction accuracy tracker**: scores this season's predictions against real results as matches are played, alongside the 2024/25 leak-free backtest (46.8%, beating the ~45% naive baseline)
-- **League standings**: the live La Liga table for the current season, computed from match results, with each club's form (last five results)
-- **Team profiles**: stadium info, manager, recent form, upcoming fixtures, match history, and squad by position
+- **League standings**: the live La Liga table for the current season, computed from match results, with each club's form (last five results) and a legend marking the Champions League places and relegation zone
+- **Team profiles**: league position, win rate, recent form, home and away records, stadium info, manager, upcoming fixtures, match history, and squad by position
+- **Team results pages**: tap a club's Wins, Draws, Losses or Upcoming tile to see just those matches (results newest first, fixtures soonest first), with a clear message when there are none, such as "Barcelona has no draws so far this season"
 - **Match detail**: score, home/draw/away chances in each club's colours, plus a prediction breakdown showing expected goals (attack vs defense), home advantage, and team strength (points per game)
 - **Head-to-head history**: past meetings between any two teams with results
 - **Match filtering**: filter by team or status (upcoming / played)
+- **Data freshness**: a footer on every page shows when fixtures were last synced, along with the data sources
+- **Mobile-friendly**: on phones, the navigation and team tabs become swipeable rows, and team details stack for easy reading
 
 ---
 
