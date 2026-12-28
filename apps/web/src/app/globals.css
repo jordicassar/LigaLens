@@ -130,6 +130,7 @@
   h1, h2, h3 {
     @apply font-heading;
   }
+  button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
