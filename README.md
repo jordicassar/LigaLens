@@ -128,7 +128,7 @@ The `live_season_data` migration links the current season's clubs to football-da
 
 Predictions are computed on the fly from match history on each request, so there's no prediction-generation step to run.
 
-Accuracy is cached rather than recalculated on every visit, because scoring every prediction gets slower as match history grows. The sync routes refresh the cache whenever they write new results, and it also expires after 24 hours in case a sync fails.
+Accuracy and the home page's teams and matches are cached rather than worked out on every visit. Scoring every prediction gets slower as match history grows, and the home page's data only changes when a sync runs. The sync routes that write match results refresh both caches, and each also expires after 24 hours in case a sync fails.
 
 ---
 

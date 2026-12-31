@@ -5,6 +5,7 @@ import { fetchSeasonMatches, finalScore } from "@/lib/footballDataApi";
 import { CURRENT_SEASON } from "@/lib/season";
 import { revalidateTag } from "next/cache";
 import { ACCURACY_TAG } from "@/app/api/predictions/accuracy/route";
+import { MATCHES_TAG } from "@/lib/homeData";
 
 export async function POST(request: Request) {
   const denied = requireSyncSecret(request);
@@ -50,6 +51,7 @@ export async function POST(request: Request) {
     }
 
     revalidateTag(ACCURACY_TAG, "max");
+    revalidateTag(MATCHES_TAG, "max");
 
     await prisma.syncStatus.upsert({
       where: { job: "fixtures" },

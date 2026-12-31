@@ -31,6 +31,16 @@ export interface Match {
   prediction: Prediction | null;
 }
 
+export type TeamSummary = Pick<Team, "id" | "name" | "crest">;
+
+export type MatchSummary = Pick<
+  Match,
+  "id" | "date" | "homeScore" | "awayScore" | "homeTeamId" | "awayTeamId"
+> & {
+  homeTeam: TeamSummary;
+  awayTeam: TeamSummary;
+};
+
 export interface Player {
   id: number;
   externalId: number | null;
