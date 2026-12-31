@@ -7,13 +7,13 @@ import { Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
 import PageWrapper from "@/components/layout/PageWrapper";
 import MatchCard from "@/components/match/MatchCard";
-import type { Team, Match, Prediction } from "@/lib/types";
+import type { TeamSummary, MatchSummary, Prediction } from "@/lib/types";
 import { CURRENT_SEASON, seasonLabel } from "@/lib/season";
 
 function HomeContent() {
   const [isLoading, setIsLoading] = useState<number | null>(null);
-  const [teams, setTeams] = useState<Team[]>([]);
-  const [matches, setMatches] = useState<Match[]>([]);
+  const [teams, setTeams] = useState<TeamSummary[]>([]);
+  const [matches, setMatches] = useState<MatchSummary[]>([]);
   const [storePrediction, setStorePrediction] = useState<Record<number, Prediction>>({});
 
   const router = useRouter();

@@ -4,6 +4,7 @@ import { fetchMatches } from "@/lib/footballApi";
 import { requireSyncSecret } from "@/lib/auth";
 import { revalidateTag } from "next/cache";
 import { ACCURACY_TAG } from "@/app/api/predictions/accuracy/route";
+import { MATCHES_TAG } from "@/lib/homeData";
 
 interface ApiSquadTeam {
   id: number;
@@ -52,7 +53,7 @@ export async function POST(request: Request) {
       });
     }
     revalidateTag(ACCURACY_TAG, "max");
-
+    revalidateTag(MATCHES_TAG, "max");
     return NextResponse.json({ message: "Sync complete" });
   } catch (error) {
     console.error(error);
